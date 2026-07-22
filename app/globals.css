@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ELEVA — Design System
+   Palette, type scale, spacing, radii and motion primitives.
+   ========================================================================== */
+
+@theme {
+  /* Brand palette */
+  --color-bone: #f3f1ec;
+  --color-ink: #1d1d1b;
+  --color-warm: #8a8781;
+  --color-sand: #c4a27b;
+  --color-stone: #d8d2c8;
+  --color-bronze: #a37f4e;
+  --color-champagne: #e6d7bd;
+
+  /* Surfaces.
+     `ink-deep` is THE dark surface of the page — every dark section, panel and
+     overlay uses it. `ink` stays the ink *colour*: body text on light
+     backgrounds, hairlines, and the translucent scrims laid over photography.
+     Keeping the two apart is what stops dark sections drifting into two
+     slightly different blacks. */
+  --color-ink-soft: #262624;
+  --color-ink-deep: #131312;
+
+  /* Typography */
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "SFMono-Regular", monospace;
+
+  /* Radii system */
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-2xl: 56px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ---------------------------------------------------------------- base --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Lenis needs the document to be a plain scroller */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-ink);
+}
+
+/* Minimal, brand-tinted scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-warm) 45%, transparent);
+    border-radius: 99px;
+  }
+}
+
+/* Hide native cursor only when the custom cursor is actually mounted */
+@media (pointer: fine) {
+  body[data-custom-cursor="on"],
+  body[data-custom-cursor="on"] a,
+  body[data-custom-cursor="on"] button {
+    cursor: none;
+  }
+}
+
+/* ------------------------------------------------------------ utilities --- */
+
+@utility container-eleva {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 90rem) {
+    padding-inline: 4rem;
+  }
+}
+
+/* Fluid display type — heading sizes scale with the viewport */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.5rem, 15vw, 19rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+
+/* Full-screen intro panel wordmark: heavy, wide-tracked, bone on ink. */
+@utility hero-intro-word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 13vw, 15rem);
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 7.2vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.038em;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+@utility body-lg {
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Section vertical rhythm */
+@utility section-y {
+  padding-block: clamp(6rem, 13vw, 14rem);
+}
+
+/* Reveal primitives — the initial state lives in CSS so there is no
+   flash of unstyled content before GSAP hydrates. */
+@utility reveal-mask {
+  display: block;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Fine architectural grid used behind Philosophy / Numbers */
+@utility blueprint-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, currentColor 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, currentColor 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 80px 80px;
+}
+
+/* -------------------------------------------------------- keyframes --- */
+
+@keyframes heroScroll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@keyframes marqueeDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------- a11y motion --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Elements GSAP will animate in start hidden; if JS never runs the
+   `.js-off` fallback on <html> makes them visible again. */
+html.no-js [data-anim] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}

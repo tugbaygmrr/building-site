@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Original delivered renders live in source/ under stable names; these are the
+# raw drops they were copied from and would double the repo for nothing.
+/ChatGPT Image*.png
+/WhatsApp Video*.mp4
